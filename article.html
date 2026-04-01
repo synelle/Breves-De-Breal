@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incident à La Botelière : Une section de grue s'abat sur la chaussée – Brèves de Bréal</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink:       #1a1713;
+      --ink-light: #3d3830;
+      --paper:     #f5f0e8;
+      --paper-mid: #ede7d6;
+      --rule:      #c8b89a;
+      --accent:    #b5292a;
+      --muted:     #7a6f60;
+      --col-width: 680px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── MASTHEAD ───────────────────────────────────────────── */
+    .masthead {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .masthead__top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 40px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--rule);
+    }
+
+    .masthead__main {
+      text-align: center;
+      padding: 24px 40px 20px;
+      position: relative;
+    }
+
+    .masthead__main::before,
+    .masthead__main::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: calc(50% - 230px);
+      height: 1px;
+      background: var(--rule);
+      opacity: .4;
+    }
+    .masthead__main::before { left: 40px; }
+    .masthead__main::after  { right: 40px; }
+
+    .masthead__title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 900;
+      letter-spacing: -.01em;
+      line-height: 1;
+      color: var(--paper);
+      text-transform: uppercase;
+    }
+
+    .masthead__title em {
+      font-style: italic;
+      font-weight: 400;
+      font-size: .55em;
+      letter-spacing: .05em;
+      display: block;
+      color: var(--rule);
+      text-transform: none;
+      margin-bottom: 2px;
+    }
+
+    .masthead__sub {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--rule);
+      margin-top: 8px;
+    }
+
+    .masthead__nav {
+      background: var(--accent);
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      overflow-x: auto;
+    }
+
+    .masthead__nav a {
+      color: var(--paper);
+      text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      white-space: nowrap;
+      transition: background .15s;
+      border-right: 1px solid rgba(255,255,255,.15);
+    }
+
+    .masthead__nav a:last-child { border-right: none; }
+    .masthead__nav a:hover { background: rgba(255,255,255,.12); }
+    .masthead__nav a.active { background: rgba(0,0,0,.25); }
+
+    /* ── BREADCRUMB ─────────────────────────────────────────── */
+    .breadcrumb {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .breadcrumb a { color: var(--muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { margin: 0 6px; }
+
+    /* ── ARTICLE WRAPPER ────────────────────────────────────── */
+    .article-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    /* ── CATEGORY TAG ───────────────────────────────────────── */
+    .article-category {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      margin-bottom: 18px;
+    }
+
+    /* ── HEADLINE ───────────────────────────────────────────── */
+    .article-headline {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.9rem, 4vw, 2.85rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -.01em;
+      color: var(--ink);
+      margin-bottom: 18px;
+      max-width: var(--col-width);
+    }
+
+    /* ── STANDFIRST ─────────────────────────────────────────── */
+    .article-standfirst {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.55;
+      color: var(--ink-light);
+      max-width: var(--col-width);
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    /* ── META ───────────────────────────────────────────────── */
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .article-meta__author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .article-meta__avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--paper);
+      flex-shrink: 0;
+    }
+
+    .article-meta__author-info {
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+
+    .article-meta__author-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    .article-meta__author-role {
+      font-size: 11px;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .article-meta__details {
+      margin-left: auto;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: .06em;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .article-meta__date {
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .article-meta__read-time {
+      margin-top: 2px;
+      text-transform: uppercase;
+    }
+
+    /* ── HERO IMAGE ─────────────────────────────────────────── */
+    .article-hero {
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .article-hero img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: saturate(.88) contrast(1.04);
+    }
+
+    .article-hero__caption {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: .05em;
+      color: var(--muted);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 30px;
+    }
+
+    .article-hero__caption strong {
+      color: var(--ink-light);
+      font-weight: 600;
+    }
+
+    /* ── ARTICLE BODY ───────────────────────────────────────── */
+    .article-body {
+      max-width: var(--col-width);
+    }
+
+    .article-body .dateline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .article-body p {
+      margin-bottom: 1.3em;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .article-body p:first-of-type::first-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.5rem;
+      font-weight: 900;
+      line-height: .85;
+      float: left;
+      margin-right: 8px;
+      margin-top: 6px;
+      color: var(--accent);
+    }
+
+    /* ── SECTION HEADINGS ───────────────────────────────────── */
+    .article-body h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--ink);
+      margin: 2.2em 0 .8em;
+      padding-left: 14px;
+      border-left: 3px solid var(--accent);
+      line-height: 1.3;
+    }
+
+    /* ── PULL QUOTE ─────────────────────────────────────────── */
+    .pull-quote {
+      margin: 2em 0;
+      padding: 24px 28px;
+      background: var(--paper-mid);
+      border-top: 3px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      position: relative;
+    }
+
+    .pull-quote::before {
+      content: '\201C';
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      line-height: .6;
+      color: var(--accent);
+      position: absolute;
+      top: 20px;
+      left: 18px;
+      opacity: .35;
+    }
+
+    .pull-quote p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: var(--ink);
+      margin: 0 !important;
+      text-align: left !important;
+      padding-left: 30px;
+    }
+    .pull-quote p::first-letter { all: unset; }
+
+    .pull-quote__source {
+      margin-top: 10px !important;
+      font-family: 'Barlow Condensed', sans-serif !important;
+      font-style: normal !important;
+      font-size: .8rem !important;
+      letter-spacing: .1em;
+      color: var(--muted) !important;
+      text-transform: uppercase;
+      padding-left: 30px;
+    }
+
+    /* ── ALERT BOX ──────────────────────────────────────────── */
+    .alert-box {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: #fef8f0;
+      border: 1px solid #e8c87a;
+      border-left: 4px solid #d4a017;
+      padding: 16px 20px;
+      margin: 2em 0;
+      border-radius: 2px;
+    }
+
+    .alert-box__icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      line-height: 1.4;
+    }
+
+    .alert-box__text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      letter-spacing: .04em;
+      color: var(--ink-light);
+      line-height: 1.5;
+    }
+
+    .alert-box__text strong {
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #a07800;
+      letter-spacing: .08em;
+    }
+
+    /* ── SHARE BAR ──────────────────────────────────────────── */
+    .share-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 2px solid var(--ink);
+    }
+
+    .share-bar__label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border: 1px solid var(--rule);
+      background: transparent;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--ink-light);
+      cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+
+    .share-btn:hover { background: var(--paper-mid); border-color: var(--ink-light); }
+
+    /* ── TAGS ───────────────────────────────────────────────── */
+    .article-tags {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .article-tags__label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      align-self: center;
+      margin-right: 4px;
+    }
+
+    .tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border: 1px solid var(--rule);
+      color: var(--muted);
+      text-decoration: none;
+      transition: border-color .15s, color .15s;
+    }
+
+    .tag:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── SIDEBAR / LAYOUT ───────────────────────────────────── */
+    .page-grid {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .sidebar {
+      padding-top: 10px;
+    }
+
+    .sidebar-block {
+      margin-bottom: 32px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .sidebar-block:last-child {
+      border-bottom: none;
+    }
+
+    .sidebar-block__title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .related-item {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--paper-mid);
+    }
+
+    .related-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .related-item__tag {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .related-item__title {
+      font-family: 'Playfair Display', serif;
+      font-size: .85rem;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .related-item:hover .related-item__title { text-decoration: underline; }
+
+    .weather-widget {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 18px;
+      text-align: center;
+    }
+
+    .weather-widget__city {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--rule);
+      margin-bottom: 8px;
+    }
+
+    .weather-widget__temp {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    .weather-widget__desc {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 13px;
+      letter-spacing: .07em;
+      color: var(--rule);
+      margin-top: 4px;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    .footer {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 36px 40px;
+      margin-top: 60px;
+    }
+
+    .footer__inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer__brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .footer__copy {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: .07em;
+      color: var(--rule);
+      text-transform: uppercase;
+    }
+
+    /* ── ANIMATIONS ─────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .article-wrap { animation: fadeUp .5s ease both; }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 720px) {
+      .page-grid { grid-template-columns: 1fr; }
+      .sidebar { border-top: 2px solid var(--rule); padding-top: 28px; }
+      .masthead__top { padding: 8px 18px; }
+      .masthead__main { padding: 18px; }
+      .masthead__main::before, .masthead__main::after { display: none; }
+      .article-wrap { padding: 0 16px 40px; }
+      .article-meta { flex-direction: column; align-items: flex-start; }
+      .article-meta__details { margin-left: 0; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── MASTHEAD ─────────────────────────────────────────────────── -->
+<header class="masthead">
+  <div class="masthead__top">
+    <span>Mercredi 2 avril 2025</span>
+    <span>Ille-et-Vilaine · Bretagne</span>
+    <span>Gratuit · N° 214</span>
+  </div>
+  <div class="masthead__main">
+    <h1 class="masthead__title">
+      <em>Le journal de votre commune</em>
+      Brèves de Bréal
+    </h1>
+    <p class="masthead__sub">Bréal-sous-Montfort &amp; ses environs</p>
+  </div>
+  <nav class="masthead__nav">
+    <a href="#">Accueil</a>
+    <a href="#" class="active">Faits divers</a>
+    <a href="#">Vie locale</a>
+    <a href="#">Agenda</a>
+    <a href="#">Sports</a>
+    <a href="#">Tribune</a>
+    <a href="#">Archives</a>
+  </nav>
+</header>
+
+<!-- ── BREADCRUMB ───────────────────────────────────────────────── -->
+<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  <a href="#">Accueil</a>
+  <span>›</span>
+  <a href="#">Faits divers</a>
+  <span>›</span>
+  Incident à La Botelière
+</nav>
+
+<!-- ── MAIN CONTENT ─────────────────────────────────────────────── -->
+<main class="article-wrap">
+
+  <div class="article-category">⚠ Fait divers</div>
+
+  <h2 class="article-headline">
+    Incident à La Botelière&nbsp;: Une section de grue s'abat sur la chaussée
+  </h2>
+
+  <p class="article-standfirst">
+    Une flèche de grue s'est effondrée ce mercredi matin sur la voie publique au lieu-dit La Botelière, à Bréal-sous-Montfort, causant d'importants dégâts matériels. Par miracle, aucun blessé n'est à signaler.
+  </p>
+
+  <div class="article-meta">
+    <div class="article-meta__author">
+      <div class="article-meta__avatar">LP</div>
+      <div class="article-meta__author-info">
+        <div class="article-meta__author-name">Lucas Pescado</div>
+        <div class="article-meta__author-role">Correspondant local</div>
+      </div>
+    </div>
+    <div class="article-meta__details">
+      <div class="article-meta__date">Mercredi 2 avril 2025 · 18h40</div>
+      <div class="article-meta__read-time">Lecture : 2 minutes</div>
+    </div>
+  </div>
+
+  <div class="page-grid">
+    <!-- ARTICLE COLUMN -->
+    <div>
+      <!-- HERO IMAGE -->
+      <figure class="article-hero">
+        <img src="image.jpeg" alt="Section de flèche de grue effondrée en travers de la route à La Botelière" width="1400" height="949" />
+      </figure>
+      <p class="article-hero__caption">
+        <strong>Photo : L.P. / Brèves de Bréal</strong> — La section de flèche, encore en travers de la chaussée, peu après l'accident de ce mercredi matin.
+      </p>
+
+      <!-- BODY TEXT -->
+      <article class="article-body" lang="fr">
+
+        <p class="dateline">Bréal-sous-Montfort —</p>
+
+        <p>Les habitants du lieu-dit La Botelière ont été tirés de leur calme habituel ce mercredi matin par un fracas métallique impressionnant. Une section de flèche de grue, qui était en cours de manipulation lors d'une opération de levage complexe, s'est détachée avant de s'écraser lourdement au sol.</p>
+
+        <h2>Des dégâts matériels mais un miracle humain</h2>
+
+        <p>La structure d'acier jaune a fini sa course en travers de la route, emportant dans sa chute une partie de la signalisation locale. Dans l'accident, une voiture stationnée à proximité a été endommagée au niveau du capot et du pare-brise.</p>
+
+        <p>Par chance, malgré la violence de l'impact, aucune victime n'est à déplorer. Les ouvriers présents sur le chantier et les riverains s'en tirent avec une belle frayeur.</p>
+
+        <div class="alert-box">
+          <div class="alert-box__icon">⚡</div>
+          <div class="alert-box__text">
+            <strong>Danger électrique</strong><br>
+            Les secours ont sécurisé un périmètre étendu en raison de la proximité immédiate de lignes électriques aériennes, rendant toute approche non autorisée particulièrement dangereuse.
+          </div>
+        </div>
+
+        <h2>Une opération de dégagement sous haute surveillance</h2>
+
+        <p>Les services de secours et la gendarmerie se sont rapidement rendus sur les lieux pour sécuriser le périmètre, notamment en raison de la proximité des lignes électriques. Une grue mobile de remplacement et un hélicoptère de levage ont été mobilisés pour dégager la voie publique, une opération délicate qui a duré une bonne partie de la journée.</p>
+
+        <p>L'enquête devra déterminer les causes exactes de la rupture du câble ou de l'attache. En attendant, certains témoins, encore sous le choc, peinaient à croire à la scène.</p>
+
+        <div class="pull-quote">
+          <p>On a cru à une explosion.</p>
+          <p class="pull-quote__source">— Un voisin riverain, témoin de l'accident</p>
+        </div>
+
+        <p>La circulation à La Botelière a été rétablie en fin d'après-midi, laissant derrière elle quelques traces sur le bitume et un quartier qui se souviendra longtemps de ce mercredi mouvementé.</p>
+
+        <!-- SHARE BAR -->
+        <div class="share-bar">
+          <span class="share-bar__label">Partager</span>
+          <button class="share-btn" onclick="navigator.clipboard.writeText(location.href)">🔗 Copier le lien</button>
+          <button class="share-btn">✉ E-mail</button>
+        </div>
+
+        <!-- TAGS -->
+        <div class="article-tags">
+          <span class="article-tags__label">Mots-clés :</span>
+          <a href="#" class="tag">Grue</a>
+          <a href="#" class="tag">Accident</a>
+          <a href="#" class="tag">La Botelière</a>
+          <a href="#" class="tag">Bréal-sous-Montfort</a>
+          <a href="#" class="tag">Sécurité</a>
+          <a href="#" class="tag">Chantier</a>
+        </div>
+
+      </article>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Contenu secondaire">
+
+      <div class="sidebar-block">
+        <div class="weather-widget">
+          <div class="weather-widget__city">☁ Bréal-sous-Montfort</div>
+          <div class="weather-widget__temp">11°</div>
+          <div class="weather-widget__desc">Nuageux · Vent 18 km/h</div>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-block__title">À lire aussi</div>
+
+        <a href="#" class="related-item">
+          <div class="related-item__tag">Travaux</div>
+          <div class="related-item__title">Bretagne : les grands chantiers de l'été 2025 passés en revue</div>
+        </a>
+
+        <a href="#" class="related-item">
+          <div class="related-item__tag">Sécurité</div>
+          <div class="related-item__title">Incendie maîtrisé à la zone artisanale de Mordelles</div>
+        </a>
+
+        <a href="#" class="related-item">
+          <div class="related-item__tag">Commune</div>
+          <div class="related-item__title">Le conseil municipal vote le budget primitif pour 2025</div>
+        </a>
+
+        <a href="#" class="related-item">
+          <div class="related-item__tag">Vie locale</div>
+          <div class="related-item__title">L'association Agir Local fête ses 20 ans avec une journée portes ouvertes</div>
+        </a>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sidebar-block__title">Agenda</div>
+
+        <a href="#" class="related-item">
+          <div class="related-item__tag">Sam. 5 avr.</div>
+          <div class="related-item__title">Vide-grenier annuel — Place de la Mairie</div>
+        </a>
+
+        <a href="#" class="related-item">
+          <div class="related-item__tag">Dim. 13 avr.</div>
+          <div class="related-item__title">Marché de producteurs locaux — Halte verte</div>
+        </a>
+      </div>
+
+    </aside>
+  </div>
+
+</main>
+
+<!-- ── FOOTER ───────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">Brèves de Bréal</div>
+    <div class="footer__copy">© 2025 — Bréal-sous-Montfort &amp; environs · Tous droits réservés</div>
+  </div>
+</footer>
+
+</body>
+</html>
